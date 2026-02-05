@@ -9,7 +9,7 @@ describe('Backend API', () => {
     
     expect(response.body.status).toBe('healthy');
     expect(response.body.timestamp).toBeDefined();
-  });
+  }, 10000);
 
   test('POST /api/login with valid credentials', async () => {
     const response = await request(app)
@@ -19,7 +19,7 @@ describe('Backend API', () => {
     
     expect(response.body.success).toBe(true);
     expect(response.body.user).toBe('admin');
-  });
+  }, 10000);
 
   test('POST /api/login with invalid credentials', async () => {
     const response = await request(app)

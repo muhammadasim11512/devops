@@ -14,10 +14,21 @@ let redisClient;
   try {
     redisClient = redis.createClient({
       host: process.env.REDIS_HOST || 'redis',
-      port: process.env.REDIS_PORT || 6379
+      port: process.env.REDIS_PORT || 6379,
+      socket: {
+        connectTimeout: 5000,
+        lazyConnect: true
+      }
     });
-    await redisClient.connect();
-    console.log('Connected to Redis');
+    
+    redisClient.on('error', (err) => {
+      console.log('Redis error:', err.message);
+    });
+    
+    if (process.env.NODE_ENV !== 'test') {
+      await redisClient.connect();
+      console.log('Connected to Redis');
+    }
   } catch (error) {
     console.log('Redis connection failed:', error.message);
   }

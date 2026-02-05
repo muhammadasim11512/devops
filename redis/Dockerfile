@@ -1,7 +1,5 @@
 FROM redis:7-alpine
 
-RUN addgroup -g 1001 -S redis && adduser -S redis -u 1001
-
 USER redis
 
 EXPOSE 6379
